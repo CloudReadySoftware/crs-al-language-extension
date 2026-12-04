@@ -37,6 +37,7 @@ export class Settings {
     static readonly RenameWithGit = 'RenameWithGit';
     static readonly ReorganizeByNamespace = 'ReorganizeByNamespace';
     static readonly NamespacePrefixToIgnore = 'NamespacePrefixToIgnore';
+    static readonly ReorganizeTestCodeunitsByNamespace = 'ReorganizeTestCodeunitsByNamespace';
     static readonly Browser = 'browser';
     static readonly Incognito = 'incognito';
     static readonly packageCachePath = 'packageCachePath';
@@ -106,6 +107,7 @@ export class Settings {
         this.SettingCollection[this.RenameWithGit] = this.getSetting(this.RenameWithGit);
         this.SettingCollection[this.ReorganizeByNamespace] = this.getSetting(this.ReorganizeByNamespace);
         this.SettingCollection[this.NamespacePrefixToIgnore] = this.getSetting(this.NamespacePrefixToIgnore);
+        this.SettingCollection[this.ReorganizeTestCodeunitsByNamespace] = this.getSetting(this.ReorganizeTestCodeunitsByNamespace);
         this.SettingCollection[this.SearchObjectNamesRegexPattern] = this.getSetting(this.SearchObjectNamesRegexPattern);
         this.SettingCollection[this.DependencyGraphIncludeTestApps] = this.getSetting(this.DependencyGraphIncludeTestApps);
         this.SettingCollection[this.DependencyGraphExcludeAppNames] = this.getSetting(this.DependencyGraphExcludeAppNames);

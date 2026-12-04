@@ -285,6 +285,12 @@
                     "description": "This configuration allows you to exclude a part of Namespace during the files reorganization process based on the namespaces defined within the files.  The feature is still in preview-mode",
                     "scope": "resource"
                 },
+                "CRS.ReorganizeTestCodeunitsByNamespace": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "When 'ReorganizeByNamespace' is enabled, also reorganize test codeunits (Subtype = Test) by their namespace in the AlSubFolderName folder, instead of moving them to the 'test' folder.  The feature is still in preview-mode, therefore the default value is 'false'",
+                    "scope": "resource"
+                },
                 "CRS.SearchObjectNamesRegexPattern": {
                     "type": "string",
                     "default": "^\\w+ (\\d* )?\"*",
