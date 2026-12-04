@@ -134,6 +134,25 @@ export function getNormalCodeunitWithNamespace(): NAVTestObject {
     return object;
 }
 
+export function getTestCodeunitWithNamespace(): NAVTestObject {
+    let object = new NAVTestObject;
+
+    object.ObjectFileName = 'Cod50101.justAName.al';
+    object.ObjectText = `
+        namespace spycoclown.test;
+        codeunit 50101 TestOverload
+        {
+            Subtype = Test;
+
+            [Test]
+            procedure TestOverloadedCalculateClassification()
+            begin
+            end;
+        }
+    `;
+    return object;
+}
+
 export function getTestCodeunit(): NAVTestObject {
     let object = new NAVTestObject;
 

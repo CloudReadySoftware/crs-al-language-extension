@@ -300,7 +300,7 @@ export class WorkspaceFiles {
     }
 
     static getDestinationFolder(navObject: NAVObject, mySettings: any): string {
-        if (navObject.objectCodeunitSubType) {
+        if (navObject.objectCodeunitSubType && !this.reorganizeTestCodeunitByNamespace(mySettings)) {
             if (navObject.objectCodeunitSubType.toLowerCase() == 'test') {
                 return navObject.objectCodeunitSubType.toLowerCase()
             }
@@ -310,7 +310,7 @@ export class WorkspaceFiles {
     }
 
     static getObjectTypeFolder(navObject: NAVObject, mySettings: any): string {
-        if (navObject.objectCodeunitSubType) {
+        if (navObject.objectCodeunitSubType && !this.reorganizeTestCodeunitByNamespace(mySettings)) {
             if (navObject.objectCodeunitSubType.toLowerCase() == 'test') {
                 return ''
             }
@@ -329,6 +329,10 @@ export class WorkspaceFiles {
         }
 
         return navObject.objectType
+    }
+
+    static reorganizeTestCodeunitByNamespace(mySettings: any): boolean {
+        return mySettings[Settings.ReorganizeByNamespace] && mySettings[Settings.ReorganizeTestCodeunitsByNamespace];
     }
 
     static getObjectSubFolder(navObject: NAVObject): string {

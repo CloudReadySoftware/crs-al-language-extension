@@ -223,6 +223,7 @@ tableextension 50100 "Just Some Table Extension" extends Customer //18
 * `RenameWithGit`: Use 'git mv' to rename a file.  This keeps history of the file, but stages the rename, which you should commit separately.  **The feature is still in preview-mode, therefore the default value is 'false'**
 * `ReorganizeByNamespace`: This is a feature that allows for the automatic reorganization of files by creating folder structures based on the namespaces defined within the files.  **The feature is still in preview-mode, therefore the default value is 'false'**
 * `NamespacePrefixToIgnore`: This configuration allows you to exclude a part of Namespace during the files reorganization process based on the namespaces defined within the files.  **The feature is still in preview-mode**
+* `ReorganizeTestCodeunitsByNamespace`: When `ReorganizeByNamespace` is enabled, also reorganize test codeunits (`Subtype = Test`) by their namespace in the `AlSubFolderName` folder, instead of moving them to the `test` folder.  **The feature is still in preview-mode, therefore the default value is 'false'**
 ## Skip String manipulation
 
 You can skip string manipulation by adding comments to your code:

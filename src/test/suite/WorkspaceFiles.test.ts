@@ -4,6 +4,7 @@ import { Settings } from '../../Settings';
 import * as NAVTestObjectLibrary from './NAVTestObjectLibrary'
 import { NAVObject } from '../../NAVObject'
 import { WorkspaceFiles } from '../../WorkspaceFiles';
+import * as path from 'path';
 
 suite("WorkspaceFiles Tests", () => {
     test("getDestinationFolder - test", () => {
@@ -58,4 +59,34 @@ suite("WorkspaceFiles Tests", () => {
         assert.notStrictEqual(foldersuggestion.toLowerCase().toString(), navObject.objectNamespace.toLowerCase().toString());
         assert.strictEqual(foldersuggestion.toLowerCase().toString(), 'spycoclown\\test');
     })
+    test("test codeunit - ReorganizeTestCodeunitsByNamespace - return namespace in AlSubFolderName", () => {
+        let testSettings = Settings.GetConfigSettings(null);
+        testSettings[Settings.ReorganizeByNamespace] = true;
+        testSettings[Settings.ReorganizeTestCodeunitsByNamespace] = true;
+        let navTestObject = NAVTestObjectLibrary.getTestCodeunitWithNamespace();
+        let navObject = new NAVObject(navTestObject.ObjectText, testSettings, navTestObject.ObjectFileName);
+
+        assert.strictEqual(WorkspaceFiles.getDestinationFolder(navObject, testSettings), testSettings[Settings.AlSubFolderName]);
+        assert.strictEqual(WorkspaceFiles.getObjectTypeFolder(navObject, testSettings).toLowerCase(), path.join('spycoclown', 'test'));
+    });
+    test("test codeunit - ReorganizeTestCodeunitsByNamespace without ReorganizeByNamespace - return test folder", () => {
+        let testSettings = Settings.GetConfigSettings(null);
+        testSettings[Settings.ReorganizeByNamespace] = false;
+        testSettings[Settings.ReorganizeTestCodeunitsByNamespace] = true;
+        let navTestObject = NAVTestObjectLibrary.getTestCodeunitWithNamespace();
+        let navObject = new NAVObject(navTestObject.ObjectText, testSettings, navTestObject.ObjectFileName);
+
+        assert.strictEqual(WorkspaceFiles.getDestinationFolder(navObject, testSettings), 'test');
+        assert.strictEqual(WorkspaceFiles.getObjectTypeFolder(navObject, testSettings), '');
+    });
+    test("test codeunit - ReorganizeByNamespace without ReorganizeTestCodeunitsByNamespace - return test folder", () => {
+        let testSettings = Settings.GetConfigSettings(null);
+        testSettings[Settings.ReorganizeByNamespace] = true;
+        testSettings[Settings.ReorganizeTestCodeunitsByNamespace] = false;
+        let navTestObject = NAVTestObjectLibrary.getTestCodeunitWithNamespace();
+        let navObject = new NAVObject(navTestObject.ObjectText, testSettings, navTestObject.ObjectFileName);
+
+        assert.strictEqual(WorkspaceFiles.getDestinationFolder(navObject, testSettings), 'test');
+        assert.strictEqual(WorkspaceFiles.getObjectTypeFolder(navObject, testSettings), '');
+    });
 })
